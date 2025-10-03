@@ -1,8 +1,7 @@
 <?php
 
 require_once '../app/controller/HomeController.php';
-require_once '../app/controller/NoticiasController.php';
-require_once '../app/controller/erros/HttpErrorController.php';
+require_once '../app/controller/errors/HttpErrorController.php';
 
 class Router {
 
