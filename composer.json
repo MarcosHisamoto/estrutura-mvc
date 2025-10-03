@@ -1,0 +1,11 @@
+{
+    "name": "oliv/mvc",
+    "description": "MVC Structure",
+    "authors": [
+        {
+            "name": "Marcos Hisamoto",
+            "email": "oliveirahisamoto@gmail.com"
+        }
+    ],
+    "require": {}
+}
