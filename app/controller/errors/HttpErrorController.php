@@ -1,8 +1,9 @@
 <?php
-
+ namespace App\controller\errors;
+ use App\Core\Controller;
 class HttpErrorController extends Controller
 {
-    public function NotFound()
+    public function notFound()
     {
         http_response_code(404);
         $this->view('errors/404');
@@ -12,7 +13,7 @@ class HttpErrorController extends Controller
     http_response_code(500);
     $this->view('errors/500');
     }
-    public function Aunauthorized()
+    public function aunauthorized()
     {
         http_response_code(403);
         $this->view('errors/403');

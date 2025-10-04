@@ -1,7 +1,9 @@
 <?php
+namespace App\Core;
 
-require_once '../app/controller/HomeController.php';
-require_once '../app/controller/errors/HttpErrorController.php';
+use App\Controller\HomeController;
+use App\controller\errors\HttpErrorController;
+
 
 class Router {
 
@@ -12,7 +14,10 @@ class Router {
 
         // Controller
         $controllerName = $parts[0] ?? 'Home';
-        $controllerName = ucfirst($controllerName) . 'Controller';
+        $controllerName = 'App\Controller\\' .ucfirst($controllerName) . 'Controller';
+
+        $actionName = $parts[1] ?? 'index';
+       // dd($actionName, $controllerName, $parts, $url);
 
         if (!class_exists($controllerName)) {
             $controller = new HttpErrorController();
@@ -22,8 +27,8 @@ class Router {
 
         $controller = new $controllerName();
 
-        // Action
-        $actionName = $parts[1] ?? 'index';
+       
+      
 
         if (!method_exists($controller, $actionName)) {
             $controller = new HttpErrorController();
@@ -33,6 +38,7 @@ class Router {
 
         // Params
         $params = array_slice($parts, 2);
+       // dd($params);
 
         // Executa ação
         call_user_func_array([$controller, $actionName], $params);
