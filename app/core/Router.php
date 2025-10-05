@@ -17,7 +17,7 @@ class Router {
         $controllerName = 'App\Controller\\' .ucfirst($controllerName) . 'Controller';
 
         $actionName = $parts[1] ?? 'index';
-       // dd($actionName, $controllerName, $parts, $url);
+      // dd($actionName, $controllerName, $parts, $url);
 
         if (!class_exists($controllerName)) {
             $controller = new HttpErrorController();
@@ -38,7 +38,7 @@ class Router {
 
         // Params
         $params = array_slice($parts, 2);
-       // dd($params);
+      // dd($params);
 
         // Executa ação
         call_user_func_array([$controller, $actionName], $params);
